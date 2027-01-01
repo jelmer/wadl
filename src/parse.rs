@@ -197,6 +197,7 @@ pub fn parse_params(
                     .map(|t| parse_type_name(element, t))
                     .transpose()?;
                 let path = element.attributes.get("path").cloned();
+                let default = element.attributes.get("default").cloned();
                 let required = element
                     .attributes
                     .get("required")
@@ -230,6 +231,7 @@ pub fn parse_params(
                     fixed,
                     links,
                     options,
+                    default,
                     doc: if doc.len() == 1 {
                         Some(doc.into_iter().next().unwrap())
                     } else {
